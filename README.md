@@ -30,59 +30,25 @@ The project follows a **feature-based modular monolith** architecture. Business 
 ```mermaid
 ---
 config:
-  look: handDrawn
-  theme: neutral
+  layout: elk
 ---
 flowchart LR
-    Root["Root"]
-
-    Root --> SRC["src/"]
-    Root --> Drizzle["drizzle/<br/>Database migrations"]
-    Root --> Public["public/<br/>Static assets"]
-    Root --> Tests["tests/"]
-    Root --> Tools["tools/<br/>Development tooling"]
-
-    SRC --> App["app/<br/>Next.js routes, pages, layouts, API"]
-    SRC --> Application["application/<br/>Cross-feature orchestration"]
-    SRC --> Features["features/<br/>Business capabilities"]
-    SRC --> Components["components/<br/>Shared UI"]
-    SRC --> DB["db/<br/>Database client and schemas"]
-    SRC --> Integrations["integrations/<br/>External service adapters"]
-    SRC --> Lib["lib/<br/>Shared utilities and configuration"]
-
-    Application --> AppActions["actions/"]
-    Application --> Workflows["workflows/"]
-
-    Features --> Auth["auth/"]
-    Features --> Accounts["accounts/"]
-    Features --> Verification["verification/"]
-    Features --> Projects["projects/"]
-    Features --> Access["access/"]
-    Features --> Notifications["notifications/"]
-
+    Root["Root"] --> SRC["src/"] & Drizzle["drizzle/<br>Database migrations"] & Public["public/<br>Static assets"] & Tests["tests/"] & Tools["tools/<br>Development tooling"]
+    SRC --> App["app/<br>Next.js routes, pages, layouts, API"] & Application["application/<br>Cross-feature orchestration"] & Features["features/<br>Business capabilities"] & Components["components/<br>Shared UI"] & DB["db/<br>Database client and schemas"] & Integrations["integrations/<br>External service adapters"] & Lib["lib/<br>Shared utilities and configuration"]
+    Application --> AppActions["actions/"] & Workflows["workflows/"]
+    Features --> Auth["auth/"] & Accounts["accounts/"] & Verification["verification/"] & Projects["projects/"] & Access["access/"] & Notifications["notifications/"]
     Auth --> FeatureStructure["Each feature contains:"]
     Accounts --> FeatureStructure
     Verification --> FeatureStructure
     Projects --> FeatureStructure
     Access --> FeatureStructure
     Notifications --> FeatureStructure
-
-    FeatureStructure --> FeatureComponents["components/"]
-    FeatureStructure --> Schemas["schemas/"]
-    FeatureStructure --> Server["server/"]
-
-    Server --> Actions["actions/"]
-    Server --> DAL["dal/"]
-    Server --> Services["services/"]
-
+    FeatureStructure --> FeatureComponents["components/"] & Schemas["schemas/"] & Server["server/"]
+    Server --> Actions["actions/"] & DAL["dal/"] & Services["services/"]
     Components --> SharedUI["UI, layouts, shared components"]
     DB --> SchemaGroups["Domain-based Drizzle schemas"]
-
-    Integrations --> GitHub["github/"]
-    Integrations --> Email["email/ (Resend)"]
-    Integrations --> Storage["storage/ (Cloudflare R2)"]
-
-    Tools --> R2Local["r2-local/<br/>Local R2 development environment"]
+    Integrations --> GitHub["github/"] & Email["email/ (Resend)"] & Storage["storage/ (Cloudflare R2)"]
+    Tools --> R2Local["r2-local/<br>Local R2 development environment"]
 ```
 
 ### Directory responsibilities
